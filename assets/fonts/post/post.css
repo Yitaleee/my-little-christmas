@@ -1,0 +1,13 @@
+@font-face{font-family:SnowPixel;src:url(Pixel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:SnowInk;src:url(Ink-v2.woff2) format('woff2'),url(Ink.woff2) format('woff2');font-display:swap}
+@font-face{font-family:SnowBrush;src:url(Brush.woff2) format('woff2');font-display:swap}
+#postcard[data-type] article :is(h1,p,aside,strong,b){font-family:SnowInk,'Kaiti SC',STKaiti,Winter,serif!important;font-weight:400!important;font-synthesis:none}
+#postcard[data-type] article aside,#postcard[data-type=pen] article h1{font-family:SnowBrush,SnowInk,'Kaiti SC',Winter,serif!important}
+#postcard[data-type=pixel] article h1{font-family:SnowPixel,SnowInk,Winter,serif!important;letter-spacing:.06em}
+#postcard[data-type] .sheet:is([data-stationery=mia],[data-stationery=ollie],[data-stationery=granny]) h1{line-height:1.35}
+#postcard[data-type] article :is(b,strong,p){
+ font-family:SnowInk,Winter,'Kaiti SC',STKaiti,'Songti SC','Noto Serif CJK SC',serif!important;
+ line-break:strict;
+}
+#postcard[data-type] article :is(h1,aside,b,strong,p){text-shadow:none}
+#postcard[data-type] article h1{line-height:1.35}

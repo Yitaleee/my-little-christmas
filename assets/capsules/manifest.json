@@ -1,0 +1,213 @@
+{
+  "cell": 256,
+  "pivot": [
+    128,
+    155
+  ],
+  "baseline": 245,
+  "columns": [
+    "closed",
+    "upper",
+    "lower"
+  ],
+  "worlds": {
+    "hearth": {
+      "title": "炉火小屋",
+      "row": 0,
+      "frames": {
+        "closed": {
+          "file": "hearth/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "hearth/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "hearth/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    },
+    "magic": {
+      "title": "午夜魔法屋",
+      "row": 1,
+      "frames": {
+        "closed": {
+          "file": "magic/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "magic/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "magic/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    },
+    "stars": {
+      "title": "星河秘境",
+      "row": 2,
+      "frames": {
+        "closed": {
+          "file": "stars/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "stars/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "stars/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    },
+    "forest": {
+      "title": "森林隐居所",
+      "row": 3,
+      "frames": {
+        "closed": {
+          "file": "forest/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "forest/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "forest/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    },
+    "train": {
+      "title": "雪国列车",
+      "row": 4,
+      "frames": {
+        "closed": {
+          "file": "train/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "train/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "train/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    },
+    "gingerbread": {
+      "title": "圣诞姜饼屋",
+      "row": 5,
+      "frames": {
+        "closed": {
+          "file": "gingerbread/closed.png",
+          "box": [
+            16,
+            11,
+            224,
+            234
+          ]
+        },
+        "upper": {
+          "file": "gingerbread/upper.png",
+          "box": [
+            16,
+            11,
+            224,
+            182
+          ]
+        },
+        "lower": {
+          "file": "gingerbread/lower.png",
+          "box": [
+            19,
+            133,
+            218,
+            112
+          ]
+        }
+      }
+    }
+  }
+}

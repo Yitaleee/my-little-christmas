@@ -1,0 +1,58 @@
+/* Draw the two enamel ends at a fixed width; only the middle stretches. */
+:is(#returns button,#invite span:last-child,body:not([data-page=quiz]) .mast .tools button,#room .tools button,#poster,#reveal-next,#pending-back,#save-card,#dialog-next,#journal-close,#trip-list button,#close,.review button){
+  --frame:url(pine.svg);--cap:17px;
+  background:none!important;box-shadow:none!important;clip-path:none!important;
+  border:solid transparent!important;border-width:0 var(--cap)!important;
+  border-image:var(--frame) 0 20 fill / 0 var(--cap) stretch!important;
+  color:#ffe4ab!important;text-shadow:0 1px #341908;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+  transition:filter .15s,transform .12s;
+}
+:is(#invite span:last-child,#reveal-next,#pending-back,#dialog-next,#save-card,#poster){
+  --frame:url(ruby.svg);color:#ffedbd!important
+}
+#invite span:last-child{--cap:26px;min-height:52px;padding:5px 8px 8px;gap:12px;font:600 19px/1.4 Winter,serif;letter-spacing:.08em}
+#invite span:last-child::before{content:'✦';color:#ffce77;font-size:15px}
+#invite span:last-child::after{content:'';width:12px;height:15px;background:#ffe1a0;clip-path:polygon(0 0,25% 0,25% 14%,50% 14%,50% 28%,75% 28%,75% 42%,100% 42%,100% 58%,75% 58%,75% 72%,50% 72%,50% 86%,25% 86%,25% 100%,0 100%)}
+#returns{gap:14px}
+#returns button{--cap:21px;padding:3px 4px 6px;min-height:41px}
+body:not([data-page=quiz]) .mast .tools button,#room .tools button,#room #poster,#presentation #save-card,#presentation #dialog-next{
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  padding:3px 4px 5px;white-space:nowrap;letter-spacing:.02em;min-height:36px
+}
+#room #poster::after,#presentation #dialog-next::after{content:none}
+#room #poster{--cap:19px;min-height:39px}
+#presentation[data-kind=postcard] #dialog-next{--frame:url(pine.svg)}
+#presentation #close{--cap:12px;padding:0 0 3px}
+#returns #trips::before,#returns #resume-trip::before,body:not([data-page=quiz]) .mast .tools button::before,#room .tools button::before,#room #poster::before,#presentation #save-card::before{
+  content:'';display:block;flex:0 0 15px;width:15px;height:15px;
+  background:#ffde95;transform:none;box-shadow:none;clip-path:none;
+  -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat
+}
+@media(hover:hover){
+  :is(#returns button,body:not([data-page=quiz]) .tools button,#poster,#dialog-next,#save-card,#journal button,#close):hover,#invite:hover span:last-child{filter:brightness(1.16)}
+}
+:is(#returns button,body:not([data-page=quiz]) .tools button,#poster,#dialog-next,#save-card,#journal button,#close):active{filter:brightness(.88);transform:translateY(2px)}
+@media(orientation:landscape) and (max-height:600px){
+  #invite span:last-child{--cap:20px;min-height:41px;font-size:15px;padding:4px 3px 6px;gap:7px}
+  #returns{gap:9px}
+  #returns button{--cap:17px;min-height:36px;padding-inline:2px}
+  #room .tools{padding:0 2px;gap:3px}
+  #room .tools button,#room #poster,body:not([data-page=quiz]) .mast .tools button,#presentation #save-card,#presentation #dialog-next{
+    --cap:14px;min-height:34px;font-size:12px;gap:4px;padding-inline:1px;letter-spacing:0
+  }
+  #room #poster{width:112px;margin-top:4px}
+  body[data-page=home] .mast .tools{transform:translateY(6px)}
+  #room .tools button::before,#room #poster::before{flex-basis:13px;height:13px}
+}
+#resume-trip{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M0 2h4v1h2v9H4v-1H0zM7 3h2V2h4v9H9v1H7z'/%3E%3C/svg%3E")}
+#trips{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M1 1h11v12H1zM3 1v12h1V1zM6 4v1h4V4zM6 7v1h4V7z'/%3E%3C/svg%3E")}
+#sound{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M0 5h3V4h1V3h1V2h2v10H5v-1H4v-1H3V9H0zM9 4h1v1h1v4h-1v1H9zM12 3h1v8h-1z'/%3E%3C/svg%3E")}
+#sound[aria-pressed=false]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M0 5h3V4h1V3h1V2h2v10H5v-1H4v-1H3V9H0zM8 5h1v1h2V5h1v2h-1v1h1v1h-1V8H9v1H8V8h1V7H8z'/%3E%3C/svg%3E")}
+#motion{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M6 0h1v4h1v1h2v1h3v1h-3v1H8v1H7v4H6V9H5V8H3V7H0V6h3V5h2V4h1z'/%3E%3C/svg%3E")}
+#motion[aria-pressed=true]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M3 2h2v10H3zM8 2h2v10H8z'/%3E%3C/svg%3E")}
+#zoom{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M2 0h6v1h1v1h1v6H9v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1H9v-1H8v-1H2V9H1V8H0V2h1V1h1zM2 2v6h6V2zM3 4h1V3h2v1h1v2H6v1H4V6H3z'/%3E%3C/svg%3E")}
+#zoom[aria-pressed=true]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M0 1h5v2H2v2H0zM8 1h5v4h-2V3H8zM0 9h2v2h3v2H0zM11 9h2v4H8v-2h3z'/%3E%3C/svg%3E")}
+#restart{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M1 1h1v2h2V2h6v1h2v2h1v5h-2v2H5v-2h5V9h1V5H9V4H5v1H4v1h2v1H1z'/%3E%3C/svg%3E")}
+#poster{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M0 2h13v10H0zM1 3v8h11V3zM2 4h2v2H2zM2 9h1V8h1V7h2v1h1V6h1V5h1v1h1v2h1v2H2z'/%3E%3C/svg%3E")}
+#save-card{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14'%3E%3Cpath fill-rule='evenodd' d='M5 1h3v5h3v1H9v2H8v1H5V9H4V7H2V6h3zM1 11h11v2H1z'/%3E%3C/svg%3E")}

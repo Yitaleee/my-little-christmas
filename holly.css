@@ -1,0 +1,34 @@
+/* One transparent atlas: upper sprig, lower pair of snowbanks. */
+#home{
+ --bank:min(30vw,45svh,510px);
+ --edge:12px;
+ --snowline:64px;
+}
+#home::before,#home::after,#home h1::before,#home h1::after{
+ content:"";position:absolute;pointer-events:none;
+ background-image:url(assets/holly.png);background-repeat:no-repeat;
+}
+#home::before,#home::after{
+ width:var(--bank);aspect-ratio:768/510;bottom:calc(var(--snowline) - var(--bank)*.063);
+ background-size:200% auto;z-index:-1;
+}
+#home::before{left:calc(var(--edge) - var(--bank)*.045);background-position:left bottom}
+#home::after{right:calc(var(--edge) - var(--bank)*.045);background-position:right bottom}
+#home h1{position:relative;width:max-content;--sprig:1.04em}
+#home h1::before,#home h1::after{
+ width:var(--sprig);aspect-ratio:360/340;bottom:-.08em;
+ background-size:426.667% auto;background-position:47.96% 8.48%
+}
+#home h1::before{right:101%}
+#home h1::after{left:101%;transform:scaleX(-1)}
+@media (orientation:landscape) and (max-height:600px){
+ #home{--snowline:42px;--edge:6px;--bank:min(21vw,34svh)}
+ #home h1{font-size:min(8.35vw,16svh);--sprig:.83em}
+}
+@media (max-height:320px){
+ #home{--snowline:32px;--bank:min(20vw,29svh)}
+}
+@media (max-width:700px) and (min-height:601px){
+ #home{--bank:min(28vw,calc((100vw - 290px)/2))}
+ #home h1{font-size:min(14vw,10svh);--sprig:.87em}
+}

@@ -1,0 +1,28 @@
+/* Winter correspondence • scoped to the invitation and five questions */
+.landing h1{font:600 clamp(54px,min(15vw,10svh),106px)/.89 Cormorant,Georgia,serif;letter-spacing:-.035em;color:#ffebc2;text-shadow:0 3px #7d4934;margin:0 0 14px}
+.landing h1 i{font-size:.69em;font-weight:500;letter-spacing:.01em}
+.landing .eyebrow{letter-spacing:.21em;color:#eac084}
+.landing .slogan{font:500 clamp(16px,2.3vw,21px)/1.65 Winter,'Songti SC',serif;letter-spacing:.15em}
+#invite span:last-child{color:#f4d49e;letter-spacing:.18em;border-block:1px solid #d2a76e77;padding:9px 19px;transition:.2s}
+#invite:hover span:last-child{color:#fff6df;background:#f5d69912}
+#quiz{width:min(100%,max(370px,61svh),564px)}
+#quiz .quiz-paper{background-image:url(assets/stationery-v5/santa.svg);width:100%;padding:14% 15% 21%;font-family:Winter,'Songti SC',serif}
+#progress{font:600 clamp(12px,4.7cqw,17px)/1.4 Winter,'Songti SC',serif;color:#a33c28;letter-spacing:.11em}
+#question{font:700 clamp(17px,6.8cqw,26px)/1.45 Winter,'Songti SC',serif;color:#50281d;letter-spacing:.02em;margin-top:9px}
+#nickname{font:14px/1.35 Winter,'Songti SC',serif;color:#72311d;margin-top:7px;padding:3px}
+#options{gap:clamp(5px,2.4cqw,10px);margin-top:14px}
+#options button{display:grid;grid-template-columns:1.8em 1fr 1em;align-items:center;gap:.45em;padding:4px 8px;min-height:clamp(39px,15.4cqw,56px);text-align:left;font:500 clamp(15px,6cqw,21px)/1.3 Winter,'Songti SC',serif;letter-spacing:.04em;color:#5a2f20;background:#fff4d67d;border:1px solid #c38350;box-shadow:inset 0 0 0 2px #ffe9bd,0 2px #bb793f66;transition:color .17s,background .17s,transform .17s}
+#options button:before{content:attr(data-order);font:italic 600 1.16em Cormorant,Georgia,serif;color:#993728;text-align:center;border-right:1px solid #bc814e88}
+#options button:after{content:'✦';font-size:.75em;color:#b26b39;text-align:center}
+#options button:is(:hover,:focus-visible,[aria-pressed=true]){background:#8e3022;color:#fff3cf;box-shadow:inset 0 0 0 2px #b55b39,0 2px #663121;transform:translateY(-1px)}
+#options button:is(:hover,:focus-visible,[aria-pressed=true]):before,#options button:is(:hover,:focus-visible,[aria-pressed=true]):after{color:#ffd88c}
+#options button:active{transform:translateY(2px)}
+#options.symbols button{display:block;text-align:center;font-size:28px}
+#options.symbols button:before,#options.symbols button:after{display:none}
+@media(max-width:355px){
+ #quiz .quiz-paper{padding:12% 14% 19%}
+ #options{margin-top:8px;gap:4px}
+ #options button{min-height:35px;padding:2px 5px;font-size:14px}
+ #question{margin-top:6px;font-size:16px}
+ #nickname{margin-top:3px}
+}

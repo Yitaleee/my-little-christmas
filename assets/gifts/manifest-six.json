@@ -1,0 +1,206 @@
+[
+  {
+    "world": "hearth",
+    "id": "music_box",
+    "name": "圣诞八音盒",
+    "message": "愿你总有一首歌，能让忙碌的世界安静下来。",
+    "file": "hearth_music_box.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      261,
+      265
+    ],
+    "scale": 1.569811320754717,
+    "rare": false
+  },
+  {
+    "world": "hearth",
+    "id": "snow_globe",
+    "name": "冬日水晶球",
+    "message": "把这一刻的温暖收藏起来，留给未来的冬天。",
+    "file": "hearth_snow_globe.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      212,
+      251
+    ],
+    "scale": 1.657370517928287,
+    "rare": false
+  },
+  {
+    "world": "stars",
+    "id": "planet",
+    "name": "微缩星球",
+    "message": "宇宙很大，你的梦想也可以很大。",
+    "file": "stars_planet.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      241,
+      267
+    ],
+    "scale": 1.5580524344569289,
+    "rare": false
+  },
+  {
+    "world": "stars",
+    "id": "tarot",
+    "name": "星空塔罗牌",
+    "message": "愿你在未知的旅途中，找到属于自己的答案。",
+    "file": "stars_tarot.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      207,
+      150
+    ],
+    "scale": 2.0096618357487923,
+    "rare": false
+  },
+  {
+    "world": "magic",
+    "id": "potion",
+    "name": "幸运魔药",
+    "message": "下一次出发，记得带上一点好运。",
+    "file": "magic_potion.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      206,
+      265
+    ],
+    "scale": 1.569811320754717,
+    "rare": false
+  },
+  {
+    "world": "magic",
+    "id": "spellbook",
+    "name": "会飞的魔法书",
+    "message": "愿你的生活，永远有意想不到的精彩章节。",
+    "file": "magic_spellbook.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      204,
+      136
+    ],
+    "scale": 2.0392156862745097,
+    "rare": false
+  },
+  {
+    "world": "forest",
+    "id": "moss_garden",
+    "name": "微缩苔藓花园",
+    "message": "送你一小片森林，让心情自由生长。",
+    "file": "forest_moss_garden.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      212,
+      175
+    ],
+    "scale": 1.9622641509433962,
+    "rare": false
+  },
+  {
+    "world": "forest",
+    "id": "sachet",
+    "name": "冬日香草香囊",
+    "message": "愿你今晚睡个好觉，做一个轻盈的梦。",
+    "file": "forest_sachet.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      228,
+      240
+    ],
+    "scale": 1.7333333333333334,
+    "rare": false
+  },
+  {
+    "world": "gingerbread",
+    "id": "cookies",
+    "name": "圣诞曲奇礼盒",
+    "message": "今天的快乐，不需要任何理由。",
+    "file": "gingerbread_cookies.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      237,
+      240
+    ],
+    "scale": 1.7333333333333334,
+    "rare": false
+  },
+  {
+    "world": "gingerbread",
+    "id": "cake",
+    "name": "草莓奶油蛋糕",
+    "message": "生活偶尔有点苦，所以给你留了一份甜。",
+    "file": "gingerbread_cake.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      240,
+      236
+    ],
+    "scale": 1.7333333333333334,
+    "rare": false
+  },
+  {
+    "world": "train",
+    "id": "badge",
+    "name": "旅行纪念章",
+    "message": "愿你永远有想去的地方，也有可以回去的家。",
+    "file": "train_badge.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      223,
+      260
+    ],
+    "scale": 1.6,
+    "rare": false
+  },
+  {
+    "world": "train",
+    "id": "camera",
+    "name": "复古折叠相机",
+    "message": "愿你记住旅途中每一个值得微笑的瞬间。",
+    "file": "train_camera.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "source_size": [
+      194,
+      171
+    ],
+    "scale": 2.1443298969072164,
+    "rare": false
+  }
+]

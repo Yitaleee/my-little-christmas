@@ -1,0 +1,7 @@
+.capsule-flight{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.capsule-flight canvas,.capsule-prize,.capsule-mask{position:absolute;inset:0;width:100%;height:100%}
+.capsule-prize{margin:auto;transform-origin:center;image-rendering:pixelated}
+.capsule-prize img{display:block;width:100%;height:100%;object-fit:contain}
+.capsule-prize.fold{clip-path:inset(50% 0 0);translate:0 -25%;transform-origin:50% 75%}
+#presentation:is([data-kind=gift],[data-kind=note])[open],#presentation[data-kind=gift] #dialog-art img{animation:none}
+#presentation[data-kind=gift] #dialog-art img{aspect-ratio:1}

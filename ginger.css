@@ -1,0 +1,50 @@
+.scene .sugar-only{display:none}
+.bakery .scene .sugar-only{display:block}
+body.bakery{--pine:#41202a;--wine:#8c3342;background:radial-gradient(ellipse at 46% 26%,#82403e,#351724 84%)}
+.bakery :is(.ambient,.fire-light,#fire-frames,#cat-heart){display:none}
+.bakery .scene{aspect-ratio:1670/942}
+.bakery .side-snow{left:90%;top:18%;width:9%;height:29%}
+.bakery.reduced .sugar-dusk .scene-base{filter:brightness(.68)}
+.bakery .hit.cat{left:14%;top:69%;width:15%;height:23%}
+.bakery .hit.music{left:63.6%;top:45%;width:14%;height:37%}
+.bakery .hit.gift{left:51%;top:37%;width:12.5%;height:31%}
+.bakery .hit.mail{left:74%;top:27%;width:14%;height:21%}
+.bakery .oven{left:5%;top:30%;width:15%;height:25%}
+.bakery .whisk{left:20%;top:51%;width:7%;height:14%}
+.bakery .cakes{left:28%;top:44%;width:22%;height:21%}
+.bakery .snow{left:43%;top:14%;width:21%;height:22%}
+.bakery .garland{left:1%;top:9%;width:20%;height:18%}
+.bakery .mug{left:85%;top:59%;width:7%;height:11%}
+.bakery .mat{left:39%;top:83%;width:17%;height:13%}
+.bakery .lights{left:32%;top:18%;width:6%;height:14%}
+.bakery .hit:is(:hover,:focus-visible){background:radial-gradient(ellipse,#fff4bc73,transparent 73%)}
+.bakery #music-mark{left:74%;top:52%}
+.bakery #notice{line-height:1.45;align-self:center}
+.bakery #presentation::backdrop{background:#36131fdb}
+.bakery #postcard .sheet article{color:#57291b}
+.bakery #postcard article :is(h1,aside,b,strong){color:#922937}
+.bakery #postcard .sheet:not(.santa) h1{top:24%;line-height:1.2}
+.bakery #postcard .sheet:not(.santa) :is(strong,em){top:35%;left:17%;width:66%;text-align:center;line-height:1.1}
+.bakery #postcard .sheet:not(.santa) p{top:44%;left:13%;width:73%;line-height:1.55}
+.bakery #postcard .sheet:not(.santa) aside{top:67%;right:30%;font-size:4.6cqw}
+.bakery #postcard .santa article{font-size:4.45cqw;line-height:1.38}
+.bakery #postcard .santa h1{top:27%;font-size:5.9cqw}
+.bakery #postcard .santa em{display:none}
+.bakery #postcard .santa b{top:36%;left:16%}
+.bakery #postcard .santa p{top:43%;left:16%;width:69%;line-height:1.58}
+.bakery #postcard .santa aside{top:67%;right:19%}
+.bakery #postcard .santa time{top:73%;right:20%}
+.bakery #postcard .prop{width:min(48vw,42vh);left:calc(50% - min(24vw,21vh));top:calc(50% - min(24vw,21vh))}
+.bakery .sheet:not(.santa) img,.bakery .capsule-prize.fold img{clip-path:polygon(1% 15%,5% 10%,28% 10%,34% 7%,37% 1%,63% 1%,66% 7%,72% 10%,95% 10%,99% 15%,99% 90%,95% 97%,5% 97%,1% 90%)}
+@media(orientation:landscape) and (max-height:600px){
+ .bakery #presentation[data-kind=gift][open]{display:grid;grid-template-columns:43% 1fr;grid-template-rows:1fr auto 1fr;align-items:center;gap:10px;padding:20px 6%;width:min(100vw,780px)}
+ .bakery [data-kind=gift] #dialog-art{grid-area:1/1/4/2;margin:0}
+ .bakery [data-kind=gift] #dialog-art img{width:100%;max-height:76dvh}
+ .bakery [data-kind=gift] #dialog-title{align-self:end;font-size:22px}
+ .bakery [data-kind=gift] #dialog-body{margin:0;font-size:15px}
+ .bakery #presentation[data-kind=gift] #dialog-next{align-self:start;margin:auto;margin-top:0}
+ .bakery #presentation.postal #dialog-next{padding-inline:9px;font-size:13px}
+ .bakery #postcard .sheet:not(.santa){width:min(78vw,147svh,calc(94vw - 166px))}
+}
+
+

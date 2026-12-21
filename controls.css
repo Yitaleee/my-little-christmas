@@ -1,0 +1,93 @@
+/* Winter post office • stepped enamel plaques and brass inlay */
+:root{
+ --notch:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+}
+:is(#poster,#previous,#pending-back,#close,#reveal-next,#dialog-next,.tools button,.review button,#invite span:last-child){
+ --face:#20443e;--light:#386155;--shade:#102d2b;--rim:#bb8b51;
+ display:inline-flex;justify-content:center;align-items:center;gap:.6em;
+ min-height:34px;padding:5px 10px;line-height:1.35;
+ text-decoration:none;letter-spacing:.06em;color:#ffedc3;
+ background:var(--face);border:1px solid var(--rim);clip-path:var(--notch);
+ box-shadow:inset 0 2px var(--light),inset 0 -3px var(--shade),inset 0 0 0 1px var(--shade);
+ text-shadow:0 1px 1px #27130f;cursor:pointer;
+ transition:filter .16s,transform .16s;
+}
+:is(#poster,#reveal-next,#pending-back,#dialog-next,#invite span:last-child,#close){
+ --face:#71352d;--light:#995044;--shade:#51281f;--rim:#bd915c;
+ min-height:37px;padding:7px 15px;font-size:14px;font-weight:500;letter-spacing:.07em;
+}
+:is(#poster,#pending-back,#reveal-next,#dialog-next,#invite span:last-child)::before,
+:is(#poster,#pending-back,#reveal-next,#dialog-next,#invite span:last-child)::after{
+ content:"✦";font:10px Georgia;color:#d8ab71;
+}
+#invite:hover span:last-child{background:var(--face);filter:brightness(1.17)}
+#close{width:40px;min-height:40px;padding:0;font:24px Georgia;letter-spacing:0}
+#poster{font-size:14px;min-height:37px;gap:8px}
+#previous{font-size:14px;margin-top:8px}
+.tools button{font-size:12px;letter-spacing:.03em;padding:5px 9px}
+.tools button[aria-pressed=true]{--face:#613026;--light:#914835;--shade:#3e211c;--rim:#dea75e}
+:is(#poster,#previous,#pending-back,#close,#reveal-next,#dialog-next,.tools button,.review button):hover{filter:brightness(1.19);transform:translateY(-2px)}
+:is(#poster,#previous,#pending-back,#close,#reveal-next,#dialog-next,.tools button,.review button):active,#invite:active span:last-child{transform:translateY(2px);filter:brightness(.93)}
+:is(#poster,#previous,#pending-back,#close,#reveal-next,#dialog-next,.tools button,.review button,#options button):focus-visible{outline:2px solid #ffdf84;outline-offset:-5px}
+#options button{clip-path:var(--notch);border-color:#b77e43;background:#ffefc9;box-shadow:inset 0 0 0 2px #ffe5ad,inset 0 -4px #edc782}
+#options button:is(:hover,:focus-visible,[aria-pressed=true]){color:#fff1cc;background:#903024;box-shadow:inset 0 2px #c15b36,inset 0 -3px #642016}
+#room .room-actions{margin-top:22px}
+@media(max-width:550px){
+ .mast{gap:5px;padding:8px 10px}
+ .mast .tools{gap:4px}
+ .mast .tools button,#room .tools button{font-size:12px;padding:5px 8px}
+ #brand{font-size:clamp(15px,4.6vw,20px)}
+ #room .room-head{gap:5px}
+ #room .room-head h2{font-size:22px}
+ #room .room-head .eyebrow{font-size:11px}
+ #invite span:last-child{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #room .tools{gap:5px}
+ #room .tools button{width:100%;min-height:36px}
+ #room #poster{font-size:14px;letter-spacing:0;gap:3px;padding:6px 4px}
+ #room #poster:before,#room #poster:after{font-size:10px}
+ #room .room-actions{margin-top:4px}
+}
+body:is([data-page=home],[data-page=pending]) .tools #sound{display:none}
+#room #poster{white-space:nowrap}
+@media(max-height:520px) and (orientation:landscape){
+ #room #poster{font-size:13px;width:124px}
+ #room #poster::before,#room #poster::after{content:none}
+}
+@media(max-width:360px){
+ .mast #brand{font-size:14px}
+ .mast .tools button{padding-inline:6px;letter-spacing:0}
+}
+/* Keep the scene unobstructed; the touch target includes transparent space. */
+body .mast .tools button,#room .tools button,#previous{
+ min-height:44px;clip-path:none;border:none;background:none;box-shadow:none;
+ color:#cbb99a;font-weight:400;text-shadow:none;letter-spacing:.04em;
+}
+body .mast .tools button:hover,#room .tools button:hover,#previous:hover{color:#ffdf9f}
+.tools button[aria-pressed=true]::before{content:"";width:4px;height:4px;background:#ddad63}
+#room .room-actions{margin-top:10px}
+#room #poster,#presentation #dialog-next,#reveal-next,#pending-back{
+ position:relative;isolation:isolate;min-height:44px;
+ padding:4px 14px;clip-path:none;border:0;box-shadow:none;background:none;
+ color:#efdbb7;
+ border-block:6px solid transparent;
+ background:var(--face) padding-box;
+ box-shadow:inset 0 0 0 1px #af8051,inset 0 0 0 3px var(--face),inset 0 0 0 4px #996044;
+}
+#presentation.postal #dialog-next{padding:1px 12px;font-size:13px}
+#presentation[data-kind=postcard] #dialog-art img{
+ max-height:calc(100dvh - 126px);image-rendering:auto;cursor:default;user-select:auto;-webkit-touch-callout:default;
+}
+#presentation[data-kind=postcard] #dialog-art{margin:0 auto 6px}
+@media(max-height:520px) and (orientation:landscape){
+ #room .tools{gap:0}
+ #room .tools button{min-height:40px}
+ #room #poster{font-size:12px;width:110px;padding:2px 6px}
+ #presentation[data-kind=postcard]{padding:8px 0;overflow:hidden}
+ #presentation[data-kind=postcard] #dialog-art img{max-height:calc(100dvh - 16px)}
+ #presentation[data-kind=postcard] #dialog-art{margin:0}
+ #presentation[data-kind=postcard] #dialog-next{position:absolute;right:10px;bottom:10px}
+}
+@media(orientation:landscape) and (max-height:500px){#presentation.postal #dialog-next{position:absolute}}
+

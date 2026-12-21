@@ -1,0 +1,48 @@
+/* Safe bounds of the six illustrated papers: top right bottom left */
+#postcard .santa{--safe:17% 14% 25% 15%}
+#postcard [data-stationery=star-letter]{--safe:20% 14% 25% 15%}
+#postcard [data-stationery=magic-letter]{--safe:24% 16% 30% 17%}
+#postcard [data-stationery=forest-letter]{--safe:30% 17% 27% 19%}
+#postcard [data-stationery=train-letter]{--safe:24% 13% 33% 14%}
+#postcard [data-stationery=ginger-letter]{--safe:30% 14% 24% 15%}
+#presentation #postcard .sheet.santa article{
+ display:flex;flex-direction:column;justify-content:safe center;inset:var(--safe);overflow:auto;overscroll-behavior:contain;cursor:auto;
+ font-size:clamp(13px,5.15cqw,23px);line-height:1.42;letter-spacing:.01em;
+ scrollbar-width:thin;scrollbar-color:#99542388 transparent;
+ padding:0;text-align:left;white-space:normal;text-wrap:pretty;
+}
+#presentation #postcard .sheet.santa article>*{
+ flex:none;position:static;display:block;width:auto;max-width:none;margin:0;
+ font-size:inherit;line-height:inherit;white-space:normal
+}
+#presentation #postcard .sheet.santa article>*+*{margin-top:.32em}
+#postcard .santa{--salute:#922f1b}
+#postcard [data-stationery=star-letter]{--salute:#30386e}
+#postcard [data-stationery=magic-letter]{--salute:#712855}
+#postcard [data-stationery=forest-letter]{--salute:#354c23}
+#postcard [data-stationery=train-letter]{--salute:#203d71}
+#postcard [data-stationery=ginger-letter]{--salute:#982631}
+#presentation #postcard .sheet.santa article b{
+ font-family:SnowPixel,Winter,serif!important;
+ font-size:min(1.12em,6cqw);line-height:1.22;letter-spacing:.025em;
+ color:var(--salute);white-space:nowrap;
+}
+#presentation #postcard .sheet.santa article.long-name b{font-size:min(1.12em,5.1cqw)}
+#presentation #postcard .sheet.santa article b+p{margin-top:.8em}
+/* Divide spare space above the greeting, before the signature and below it. */
+#postcard .sheet.santa article::before{content:'';flex:2 0 0}
+#postcard .sheet.santa article::after{content:'';flex:1 0 0}
+#presentation #postcard .sheet.santa article p:last-of-type{flex-grow:2}
+#presentation #postcard .sheet.santa article aside{
+ margin-top:1em;text-align:right;font-size:1.07em;line-height:1.25
+}
+#presentation #postcard [data-stationery=forest-letter] article aside{padding-right:.8em}
+@media(max-height:340px){
+ #presentation #postcard .sheet.santa article{line-height:1.36}
+}
+#postcard .santa.more article{mask-image:linear-gradient(black calc(100% - 1.3em),transparent)}
+#postcard .santa.more::after{
+ content:'';position:absolute;inset:var(--safe);margin:auto auto 0;
+ width:10px;height:6px;background:#8c4529;pointer-events:none;transform:translateY(7px);
+ clip-path:polygon(0 0,50% 60%,100% 0,100% 40%,50% 100%,0 40%)
+}

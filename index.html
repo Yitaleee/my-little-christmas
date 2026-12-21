@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d26">
+  <link rel="icon" href="data:,">
+  <title>My Little Christmas · 2026</title>
+  <link rel="stylesheet" href="style.css?v=roomtouch1"><link rel="stylesheet" href="winter.css?v=7">
+  <link rel="stylesheet" href="stationery.css?v=3q">
+  <link rel="stylesheet" href="santa.css?v=dear2">
+  <link rel="stylesheet" href="invitation.css">
+  <link rel="stylesheet" href="controls.css?v=return">
+  <link rel="stylesheet" href="landscape.css?v=qa2">
+  <link rel="stylesheet" href="heirloom.css?v=1">
+  <link rel="stylesheet" href="stars.css?v=post21">
+  <link rel="stylesheet" href="capsules.css?v=2">
+  <link rel="stylesheet" href="ginger.css?v=warm9">
+  <link rel="stylesheet" href="train.css?v=2">
+  <link rel="stylesheet" href="forest.css?v=life1">
+  <link rel="stylesheet" href="midnight.css?v=spell2">
+  <link rel="stylesheet" href="assets/fonts/post/post.css?v=ink2">
+  <link rel="stylesheet" href="journey.css?v=brass1">
+  <link rel="stylesheet" href="gilt.css?v=2">
+  <link rel="stylesheet" href="rooms.css?v=note4">
+  <link rel="stylesheet" href="holly.css">
+</head>
+<body>
+  <div class="binding" aria-hidden="true"><div class="stitches"></div></div>
+  <header class="mast">
+    <a href="#home" id="brand">My Little Christmas <small>· 2026</small></a>
+    <div class="tools">
+      <button id="sound" aria-pressed="false">声音关</button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="page landing">
+      <div class="home-snow" aria-hidden="true"></div>
+      <p class="eyebrow">✦　冬日限定　·　2026　✦</p>
+      <h1><i>My Little</i><br>Christmas</h1>
+      <p class="slogan">这个圣诞，送你一个小世界。</p>
+      <button id="invite" class="invite" aria-label="拆开你的圣诞邀请函">
+        <span class="post"><img class="closed" src="assets/mail/envelope_closed.png" alt=""><img class="opened" src="assets/mail/envelope_open.png" alt=""><img class="insert" src="assets/letters/letter_blank.png" alt=""></span>
+        <span>拆开你的圣诞邀请函</span>
+      </button>
+      <nav id="returns" aria-label="旅程记录" hidden>
+        <button id="resume-trip"></button>
+        <button id="trips" aria-haspopup="dialog">旅程记录</button>
+      </nav>
+    </section>
+    <section id="quiz" class="page reading" hidden>
+      
+      <div class="paper quiz-paper">
+        <p class="eyebrow" id="progress"></p><label id="nickname-label" for="nickname">昵称（可选）</label>
+        <input id="nickname" maxlength="8" autocomplete="off" placeholder="信里怎么称呼你？（选填）">
+        <h2 id="question"></h2>
+        <div id="options"></div>
+      </div>
+      <button id="previous">← 上一题</button>
+    </section>
+    <section id="reveal" class="page reading" hidden>
+      <p class="eyebrow" id="reveal-label"></p>
+      <div id="reveal-art"></div>
+      <h2 id="reveal-title"></h2>
+      <p id="reveal-body"></p>
+      <button id="reveal-next" class="action"></button>
+    </section>
+    <section id="room" class="page room-page" hidden>
+      <div class="room-head">
+        <div><p class="eyebrow">冬日生活收藏家</p><h2>炉火小屋</h2></div>
+        <div class="tools"><button id="restart">重新出发</button></div>
+      </div>
+      <div class="scene-scroll" aria-label="小屋场景">
+        <div class="scene">
+          <img class="scene-base" draggable="false" src="assets/scenes/hearth-quiet.png" alt="炉火、圣诞树与橘猫的炉火小屋">
+          <canvas id="detail" width="1672" height="941" aria-hidden="true"></canvas>
+          <svg class="ambient" viewBox="0 0 1672 941" aria-hidden="true">
+            <defs>
+              <clipPath id="window-clip">
+                <path d="M371 170L423 106V182H371Z M451 90L529 60V182H451Z M558 60L638 86V182H558Z M666 114L710 168V182H666Z M370 203H426V311H370Z M450 203H529V311H450Z M560 203H640V311H560Z M666 203H712V311H666Z M370 335H426V434H370Z M450 335H530V434H450Z M560 335H640V434H560Z M666 335H712V434H666Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#window-clip)" id="snow" style="display:none"></g>
+            <g id="tree-lights" style="display:none"></g>
+          </svg>
+          <div class="fire-light" hidden aria-hidden="true"></div>
+          <div id="fire-frames" aria-hidden="true"></div>
+          <span id="music-mark" aria-hidden="true">♪</span>
+          <span id="cat-heart" aria-hidden="true" hidden></span>
+          <button class="hit cat" data-act="cat" aria-label="橘猫"></button>
+          <button class="hit gift" data-act="gift" aria-label="扭蛋机"></button>
+          <button class="hit mail" data-act="mail" aria-label="圣诞邮箱"></button>
+          <button class="hit music" data-act="music" aria-label="留声机" aria-pressed="false"></button>
+          <button class="hit explore sky-charm" data-act="sky" data-object="charm" aria-label="拨动星月挂饰"></button>
+          <button class="hit explore sky-tent" data-act="sky" data-object="tent" aria-label="点亮帐篷" aria-pressed="false"></button>
+          <button class="hit explore sky-meteor" data-act="sky" data-object="meteor" aria-label="许愿看流星"></button>
+          <button class="hit explore magic-vials" data-act="magic" data-object="vials" aria-label="摇动魔药瓶"></button>
+          <button class="hit explore magic-gem" data-act="magic" data-object="gem" aria-label="唤醒紫水晶"></button>
+          <button class="hit explore magic-castle" data-act="magic" data-object="castle" aria-label="点亮远方城堡"></button>
+          <button class="hit telescope" data-act="telescope" aria-label="用望远镜寻找星座" hidden></button>
+          <button class="hit rail-only window" data-act="train" data-object="window" aria-label="眺望雪山"></button>
+          <button class="hit rail-only lamp" data-act="train" data-object="lamp" aria-label="切换阅读灯" aria-pressed="false"></button>
+          <button class="hit rail-only cocoa" data-act="train" data-object="cocoa" aria-label="暖一杯可可"></button>
+          <button class="hit rail-only case" data-act="train" data-object="case" aria-label="查看行李箱"></button>
+          <button class="hit rail-only print" data-act="train" data-object="print" aria-label="点亮画中的列车"></button>
+          <button class="hit rail-only rug" data-act="train" data-object="rug" aria-label="唤醒雪花地毯"></button>
+          <button class="hit sugar-only oven" data-act="ginger" data-object="oven" aria-label="烤一炉面包"></button>
+          <button class="hit sugar-only whisk" data-act="ginger" data-object="whisk" aria-label="打发奶油"></button>
+          <button class="hit sugar-only cakes" data-act="ginger" data-object="cakes" aria-label="挑选甜点"></button>
+          <button class="hit sugar-only snow" data-act="ginger" data-object="snow" aria-label="看看窗外的雪"></button>
+          <button class="hit sugar-only side-snow" data-act="ginger" data-object="snow" aria-label="看侧窗飘雪"></button>
+          <button class="hit sugar-only garland" data-act="ginger" data-object="garland" aria-label="拨动糖霜吊饰"></button>
+          <button class="hit sugar-only mug" data-act="ginger" data-object="mug" aria-label="暖一杯可可"></button>
+          <button class="hit sugar-only mat" data-act="ginger" data-object="mat" aria-label="唤醒地毯上的姜饼人"></button>
+          <button class="hit sugar-only lights" data-act="ginger" data-object="lights" aria-label="切换小屋灯光" aria-pressed="false"></button>
+          <button class="hit herbarium" data-act="book" aria-label="翻阅森林植物图鉴" hidden></button>
+          <button class="hit woodland-only blossom" data-act="blossom" aria-label="唤醒窗边的花"></button>
+          <button class="hit woodland-only lantern" data-act="lantern" aria-label="切换树屋灯光" aria-pressed="false"></button>
+          <button class="hit woodland-only tea" data-act="tea" aria-label="暖一杯草药茶"></button>
+          <button class="hit woodland-only breeze" data-act="breeze" aria-label="让林风吹过圆窗"></button>
+          <button class="hit grimoire" data-act="spell" aria-label="轻触桌上的魔法书施咒" hidden></button>
+          <div class="drop" id="drop" hidden></div>
+        </div>
+      </div>
+      <nav class="room-actions" aria-label="小屋互动">
+        <iframe name="postcard-download" title="明信片下载" hidden></iframe>
+        <button id="poster" aria-haspopup="dialog">查看明信片</button>
+      </nav>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <details id="audio-credit"><summary>音乐与授权</summary>答题：《Dream Culture》 · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从第 3 秒开始、循环及淡入淡出<br>小屋：《Silent Night》 · <a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100075" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 跳过前奏，淡入淡出</details>
+    </section>
+    <section id="pending" class="page reading" hidden>
+      <p class="eyebrow">世界匹配 · 静态预览</p><h2 id="pending-title"></h2>
+      <img id="world-preview" alt="">
+      <p>这里暂时只能欣赏风景。炉火小屋、星河秘境和午夜魔法屋已开放探索。</p>
+      <button id="pending-back">重新出发</button>
+    </section>
+  </main>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <h2 id="journal-title">我的圣诞旅程</h2>
+    <p>仅保存在此浏览器 · 选择一段旅程继续</p>
+    <div id="trip-list"></div>
+    <button id="forget">清除本机记录</button>
+    <button id="journal-close">返回</button>
+  </dialog>
+  <div id="memory-warning" role="status" hidden>浏览器无法保存，进度仅在本页有效。</div>
+  <dialog id="presentation" aria-labelledby="dialog-title">
+    <button id="close" aria-label="关闭">×</button>
+    <div id="dialog-art"></div>
+    <p class="eyebrow" id="dialog-label"></p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-body"></p>
+    <a id="save-card" hidden target="postcard-download" href="assets/postcards/hearth-v2.png" download="炉火小屋的冬日圣诞明信片.png">保存图片</a>
+    <button id="dialog-next" class="action"></button>
+  </dialog>
+  <div id="status" class="sr" role="status" aria-live="polite"></div>
+  <script>
+    // Keep one live landscape viewport for touch input, canvas and native dialogs.
+    if (window === top && matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px)').matches) {
+      const game = document.createElement('iframe');
+      game.id = 'landscape-game';
+      game.title = document.title;
+      const url = new URL(location.href);
+      url.searchParams.set('view','landscape');
+      // The safe-area strips belong to the outer page, not the rotated game.
+      game.addEventListener('load', () => {
+        const inner = game.contentDocument.body;
+        const syncRoom = () => {
+          if (inner.dataset.page === 'room')
+            document.body.style.background = getComputedStyle(inner).backgroundColor;
+          else document.body.style.removeProperty('background');
+        };
+        new MutationObserver(syncRoom).observe(inner, {
+          attributes:true, attributeFilter:['data-page','class']
+        });
+        syncRoom();
+      });
+      game.src = url.href;
+      document.body.replaceChildren(game);
+      for (const key of ['render_game_to_text','advanceTime'])
+        window[key] = (...args) => game.contentWindow[key]?.(...args);
+    } else {
+      const trim = document.querySelector('.stitches');
+      for (let i=0; i<25; i++) trim.append(document.createElement('i'));
+      for (const src of ['catalog.js','config.js?v=journey1','audio.js?v=draw2','stars.js?v=snowair','midnight.js?v=spell2','capsules.js?v=2','forest.js?v=life2','train.js?v=light5','ginger.js?v=warm9','journey.js?v=2','app.js?v=noel','stationery.js?v=dear2','detail.js?v=noel']) {
+        const script = document.createElement('script');
+        script.async = false;
+        script.src = src;
+        document.body.append(script);
+      }
+    }
+  </script>
+</body>
+</html>

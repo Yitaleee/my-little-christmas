@@ -1,0 +1,44 @@
+{
+  "hearth": {
+    "file": "hearth.png",
+    "size": [
+      212,
+      248
+    ]
+  },
+  "stars": {
+    "file": "stars.png",
+    "size": [
+      275,
+      236
+    ]
+  },
+  "magic": {
+    "file": "magic.png",
+    "size": [
+      234,
+      232
+    ]
+  },
+  "forest": {
+    "file": "forest.png",
+    "size": [
+      272,
+      244
+    ]
+  },
+  "gingerbread": {
+    "file": "gingerbread.png",
+    "size": [
+      300,
+      255
+    ]
+  },
+  "train": {
+    "file": "train.png",
+    "size": [
+      347,
+      231
+    ]
+  }
+}

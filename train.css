@@ -1,0 +1,46 @@
+.scene .rail-only{display:none}
+.rail .scene .rail-only{display:block}
+body.rail{--pine:#152443;--wine:#673c38;background:radial-gradient(ellipse at 50% 25%,#405879,#101e36)}
+.rail :is(.ambient,.fire-light,#fire-frames,#cat-heart){display:none}
+.rail .scene{aspect-ratio:1671/941}
+.rail.reduced .night-rail .scene-base{filter:brightness(.63)}
+.rail .hit.cat{left:56%;top:53%;width:16%;height:20%}
+.rail .hit.music{left:79%;top:50%;width:10%;height:14%}
+.rail .hit.gift{left:89.5%;top:49%;width:10%;height:18%}
+.rail .hit.mail{left:21%;top:50%;width:7%;height:19%}
+.rail .window{left:29%;top:30%;width:34%;height:14%}
+.rail .lamp{left:42%;top:44%;width:9%;height:14%}
+.rail .cocoa{left:51%;top:55%;width:5.7%;height:10%}
+.rail .case{left:1%;top:65%;width:20%;height:31%}
+.rail .print{left:83%;top:27%;width:10%;height:21%}
+.rail .rug{left:34%;top:87%;width:39%;height:12%}
+.rail .hit:is(:hover,:focus-visible){background:radial-gradient(ellipse,#fff5bc80,transparent 72%)}
+.rail #music-mark{left:85%;top:50%}
+.rail #notice{line-height:1.4;align-self:center}
+.rail #presentation::backdrop{background:#0d193bd9}
+.rail #postcard .sheet article{color:#37293b}
+.rail #postcard article :is(h1,aside,b,strong){color:#233b70}
+.rail #postcard .sheet:not(.santa) h1{top:24%;line-height:1.2}
+.rail #postcard .sheet:not(.santa) :is(strong,em){top:35%;left:17%;width:65%;text-align:center;line-height:1}
+.rail #postcard .sheet:not(.santa) p{top:44%;left:16%;width:63%;line-height:1.55}
+.rail #postcard .sheet:not(.santa) aside{top:66%;right:35%;font-size:4.25cqw}
+.rail #postcard .santa article{font-size:4.55cqw;line-height:1.38}
+.rail #postcard .santa h1{top:23%;font-size:5.9cqw}
+.rail #postcard .santa em{display:none}
+.rail #postcard .santa b{top:32%;left:15%}
+.rail #postcard .santa p{top:39%;width:72%;line-height:1.55}
+.rail #postcard .santa aside{top:61%;right:26%}
+.rail #postcard .santa time{top:67%;right:35%}
+.rail #postcard .prop{width:min(48vw,43vh);left:calc(50% - min(24vw,21.5vh));top:calc(50% - min(24vw,21.5vh))}
+.rail .sheet:not(.santa) img,.rail .capsule-prize.fold img{clip-path:polygon(1% 19%,5% 17%,6% 12%,94% 12%,95% 17%,99% 19%,99% 39%,96% 42%,94% 46%,94% 50%,96% 54%,99% 56%,99% 79%,95% 81%,94% 86%,6% 86%,5% 81%,1% 79%,1% 55%,4% 53%,6% 49%,6% 44%,4% 40%,1% 39%)}
+@media(orientation:landscape) and (max-height:600px){
+ .rail #presentation[data-kind=gift][open]{display:grid;grid-template-columns:43% 1fr;grid-template-rows:1fr auto 1fr;align-items:center;gap:10px;padding:20px 6%;width:min(100vw,780px)}
+ .rail [data-kind=gift] #dialog-art{grid-area:1/1/4/2;margin:0}
+ .rail [data-kind=gift] #dialog-art img{width:100%;max-height:76dvh}
+ .rail [data-kind=gift] #dialog-title{align-self:end;font-size:22px}
+ .rail [data-kind=gift] #dialog-body{margin:0;font-size:15px}
+ .rail #presentation[data-kind=gift] #dialog-next{align-self:start;margin:auto;margin-top:0}
+ .rail #presentation.postal #dialog-next{padding-inline:9px;font-size:13px}
+ .rail #postcard .sheet:not(.santa){width:min(78vw,147svh,calc(94vw - 166px))}
+}
+

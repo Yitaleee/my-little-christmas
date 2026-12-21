@@ -1,0 +1,54 @@
+/* V5 · scoped to the existing reward dialog */
+#presentation.postal[open]{
+ inset:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;
+ padding:6px 0;display:grid;grid-template-rows:1fr auto;justify-items:center;
+ place-content:center;overflow:hidden;animation:none;text-align:left;
+}
+#presentation.postal::backdrop{background:#130b0ac9}
+#presentation.postal #close{display:none}
+#presentation.postal #dialog-next{position:relative;margin:0;height:44px;min-height:0;padding:4px 22px}
+#postcard{display:grid;place-items:center;font:16px 'Songti SC',Winter,serif;cursor:pointer}
+#postcard .sheet{position:relative;width:min(96vw,108svh,710px);aspect-ratio:3/2;container-type:inline-size;filter:drop-shadow(0 15px 22px #18060088);color:#48241b}
+#postcard .sheet.santa{width:min(98vw,63svh,545px);aspect-ratio:3/4}
+#postcard .sheet img,#postcard .panel,#postcard .panel div{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#postcard article{position:absolute;inset:0;white-space:pre-wrap;font-size:4.15cqw;line-height:1.88;letter-spacing:.018em}
+#postcard article>*{position:absolute;margin:0}
+#postcard h1{font-size:4.75cqw;letter-spacing:.12em;top:18%;width:100%;text-align:center;color:#8f301e}
+#postcard p{left:14%;top:37%;font-weight:500}
+#postcard aside{right:15%;top:70%;color:#922f1b;font:bold 5cqw 'Kaiti SC',STKaiti,serif}
+#postcard em{font:2.25cqw Georgia;letter-spacing:.2em;color:#935431;top:29%;width:100%;text-align:center}
+#postcard .santa h1{top:15.3%;font-size:6.1cqw}
+#postcard .santa em{top:24%;font-size:2.55cqw}
+#postcard .santa b{top:31%;left:15%}
+#postcard .santa p{top:39%;left:15%;line-height:1.75}
+#postcard .santa aside{top:70.5%;right:24%;font-size:4.8cqw}
+#postcard .santa time{top:76%;right:24%;font:2.85cqw Georgia;letter-spacing:.12em;color:#89583e}
+#postcard .prop{position:absolute;width:min(44vw,30vh);pointer-events:none;aspect-ratio:1;display:grid;place-items:center}
+#postcard .prop img{width:100%}
+#postcard .half{position:absolute;width:70%;height:35%;border:3px solid #531f15;border-radius:150px 150px 0 0;bottom:50%;background:radial-gradient(ellipse at 30% 45%,#fff9d9 3%,transparent 12%),linear-gradient(125deg,#ffce9e,#e3371c 50%,#8a120d);box-shadow:inset 0 -6px #f8b042}
+#postcard .lower{top:50%;rotate:180deg;background:linear-gradient(75deg,#e6a646,#ffedbc);box-shadow:inset 0 -5px #bd6421}
+#postcard .panel{overflow:hidden;transform-origin:top;backface-visibility:hidden}
+#postcard .panel div{background-size:100% 100%}
+#postcard .prop img{position:absolute;inset:auto;height:100%;object-fit:contain;image-rendering:pixelated}
+#postcard .prop .half{border-radius:0;clip-path:polygon(0 100%,0 72%,5% 72%,5% 52%,12% 52%,12% 35%,20% 35%,20% 20%,30% 20%,30% 9%,40% 9%,40% 0,60% 0,60% 9%,70% 9%,70% 20%,80% 20%,80% 35%,88% 35%,88% 52%,95% 52%,95% 72%,100% 72%,100% 100%);background:linear-gradient(90deg,#871312 10%,#cf2119 10% 25%,#fa4323 25% 72%,#d11d11 72% 87%,#8d1212 87%);border:none}
+#postcard .prop .lower{background:linear-gradient(90deg,#b86229 10%,#f9b843 10% 25%,#ffdf87 25% 72%,#f9b843 72% 87%,#b86229 87%)}
+#postcard .half:first-child:after{content:'';position:absolute;top:35%;left:26%;background:#fffad5;width:12%;height:19%;box-shadow:7px -6px #fffad5}
+
+#postcard .prop{left:calc(50% - min(22vw,15vh));top:calc(50% - min(22vw,15vh))}
+#postcard .sheet p{width:73%;line-break:strict}
+#postcard .santa p{width:70%}
+#postcard .sheet img{image-rendering:pixelated}
+@media(max-width:720px),(max-height:540px){
+ #postcard .sheet.santa{width:min(100vw,calc((100svh - 60px)*.75))}
+ #postcard .sheet:not(.santa){width:min(99vw,calc((100svh - 62px)*1.5))}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #presentation.postal[open]{grid-template-rows:1fr;padding:0}
+ #presentation.postal #dialog-next{position:absolute;right:3vw;bottom:5vh}
+ #postcard .sheet.santa{width:74svh}
+ #postcard .sheet:not(.santa){width:min(78vw,147svh)}
+}
+#postcard article strong{left:14%;top:29%;font:600 3.8cqw/1.2 Winter,"Songti SC",serif;color:#92351e}
+#postcard article b,#postcard article strong{max-width:72%;white-space:nowrap}
+.room-head .eyebrow{overflow-wrap:anywhere;letter-spacing:.05em}
+

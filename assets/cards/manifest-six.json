@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01_hearth",
+    "name": "冬日生活收藏家",
+    "file": "01_hearth.png",
+    "width": 393,
+    "height": 483,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  },
+  {
+    "id": "02_stars",
+    "name": "占星师",
+    "file": "02_stars.png",
+    "width": 374,
+    "height": 483,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  },
+  {
+    "id": "03_magic",
+    "name": "冬日魔法师",
+    "file": "03_magic.png",
+    "width": 370,
+    "height": 482,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  },
+  {
+    "id": "04_forest",
+    "name": "森林漫游者",
+    "file": "04_forest.png",
+    "width": 381,
+    "height": 483,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  },
+  {
+    "id": "05_gingerbread",
+    "name": "冬日甜梦师",
+    "file": "05_gingerbread.png",
+    "width": 434,
+    "height": 525,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  },
+  {
+    "id": "06_train",
+    "name": "雪国旅人",
+    "file": "06_train.png",
+    "width": 425,
+    "height": 498,
+    "hidden": false,
+    "alpha": true,
+    "text_baked": true
+  }
+]

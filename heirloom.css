@@ -1,0 +1,107 @@
+/* Winter bookcloth. Keep the artwork and all interactive layers independent. */
+:root{--pine:#102d26;--thread:#d7ae6c;--vellum:#ffeaca;--wine:#842e26}
+body{
+  color:var(--vellum);background-color:var(--pine);
+  background-image:
+    radial-gradient(ellipse at 50% 44%,#42644766,transparent 64%),
+    repeating-linear-gradient(45deg,#ffde9410 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,#021c1770 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,#05181545 0 25px,transparent 25px 31px,#d7b46a16 31px 32px,transparent 32px 73px,#8d372425 73px 77px,transparent 77px 106px),
+    repeating-linear-gradient(0deg,#05181545 0 25px,transparent 25px 31px,#d7b46a16 31px 32px,transparent 32px 73px,#8d372425 73px 77px,transparent 77px 106px);
+}
+body::before{content:none}
+.binding{
+  position:fixed;inset:12px;pointer-events:none;border:1px solid #dcb4779c;
+  outline:1px dashed #c59e604a;outline-offset:4px;
+  box-shadow:0 0 0 12px #071b1890,inset 0 0 70px #05191699;
+}
+.binding::before,.binding::after{
+  content:"✦";position:absolute;top:-9px;line-height:18px;width:18px;
+  background:var(--pine);color:var(--thread);text-align:center;
+}
+.binding::before{left:-9px}.binding::after{right:-9px}
+.stitches{
+  position:absolute;bottom:4px;width:100%;display:flex;justify-content:center;align-items:center;
+  overflow:hidden;height:48px;gap:22px;border-block:1px solid #eac88a4a;
+  background:#09292082;color:#dda866;opacity:.8;
+}
+/* A single stitch and its mirrored arms form an eight-point woven star. */
+.stitches i{
+  font-size:3px;flex:none;width:1em;height:1em;margin:0 6em;background:currentColor;
+  box-shadow:0 -1em,0 -2em,0 -3em,0 -4em,0 -5em,1em -3em,-1em -3em,2em -4em,-2em -4em,
+    0 1em,0 2em,0 3em,0 4em,0 5em,1em 3em,-1em 3em,2em 4em,-2em 4em,
+    1em 0,2em 0,3em 0,4em 0,5em 0,3em 1em,3em -1em,4em 2em,4em -2em,
+    -1em 0,-2em 0,-3em 0,-4em 0,-5em 0,-3em 1em,-3em -1em,-4em 2em,-4em -2em,
+    1em 1em,-1em -1em,1em -1em,-1em 1em,2em 2em,-2em -2em,2em -2em,-2em 2em;
+}
+.stitches i:nth-child(even){
+  color:#bc5d40;box-shadow:0 -3em,1em -2em,-1em -2em,2em -1em,-2em -1em,3em 0,-3em 0,
+    0 3em,1em 2em,-1em 2em,2em 1em,-2em 1em,6em 0 #ddae68,-6em 0 #ddae68;
+}
+body:not([data-page=home]) .stitches{display:none}
+body[data-page=room] .binding{opacity:.45}
+.mast,main{position:relative}
+body .mast{padding:20px max(4%,28px) 6px}
+#brand{color:#f9db9d;letter-spacing:.01em}
+#brand small{font-variant-numeric:tabular-nums}
+#home h1{color:#ffebbc;text-shadow:0 2px #bc7943,0 5px #3c2119,0 10px 20px #041b17}
+#home .eyebrow,#reveal-label,#pending .eyebrow{color:#f6cd85;font-weight:600}
+#home .slogan{color:#f6e2bc;font-weight:500}
+#home .post{filter:drop-shadow(0 10px 9px #05181580)}
+body .mast .tools button,#room .tools button,#previous{
+  color:#ead7ae;font-size:13px;letter-spacing:.06em;padding:4px 10px;
+  background:#102b24ad padding-box;border-block:6px solid transparent;
+  box-shadow:inset 0 0 0 1px #bd9e5a66,inset 0 2px #e9cb8d20;
+  clip-path:var(--notch);transition:color .18s,background-color .18s,transform .18s;
+}
+body .tools button[aria-pressed=true]::before{
+  width:5px;height:5px;transform:rotate(45deg);background:#ffca75;box-shadow:0 0 6px #fec46d;
+}
+body .mast .tools button:hover,#room .tools button:hover,#previous:hover{background-color:#315548;color:#ffedbc}
+#invite span:last-child,#room #poster,#presentation #dialog-next,#reveal-next,#pending-back,#save-card,.review button{
+  --enamel:var(--wine);color:#ffebbf;letter-spacing:.08em;
+  clip-path:var(--notch);border:0;min-height:38px;
+  background:linear-gradient(#ffffff0f 50%,#39090311 50%),var(--enamel);
+  box-shadow:inset 0 0 0 1px #edc281,inset 0 2px #d36c4e,inset 0 -4px #481e16,
+    inset 0 0 0 4px var(--enamel),inset 0 0 0 5px #e4af6b99;
+  text-shadow:0 1px #522115;font-size:14px;
+  transition:filter .18s,transform .18s;
+}
+#presentation #save-card{--enamel:#225644;box-shadow:inset 0 0 0 1px #efc884,inset 0 0 0 4px #20443e,inset 0 0 0 5px #ad965c}
+#save-card:hover,#invite:hover span:last-child{filter:brightness(1.14)}
+#options button{background:#fff1ce;color:#633622;box-shadow:inset 0 0 0 2px #ffedc8,inset 0 0 0 3px #d7ad6a,inset 0 -5px #e4be83}
+#options button::before{font-weight:700}
+#progress{font-variant-numeric:tabular-nums}
+#room .scene-scroll{box-shadow:0 0 0 1px #f4d499,0 0 0 4px #562e1b,0 0 0 5px #ad7a45,0 8px 20px #02161199}
+#room .room-head h2,#reveal h2,#pending h2{color:#ffdf9f;letter-spacing:.09em}
+#audio-credit{color:#d4bd96}
+#audio-credit[open]{background:#112d25}
+dialog::backdrop{background:#081411e6}
+@media(min-height:601px){
+  #home{padding-block:60px 90px}
+  #room,#pending{padding-bottom:30px}
+  #quiz{padding-bottom:22px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .binding{inset:6px;outline-offset:2px}
+  .binding::before,.binding::after{display:none}
+  .stitches{height:32px;gap:14px}
+  .stitches i{font-size:2px}
+  body[data-page=room] .binding{border-color:transparent;outline:none;box-shadow:inset 0 0 35px #001b1570}
+  body .mast,body[data-page=room] .mast{padding:5px 2.5% 0}
+  body .mast .tools button,#previous,#room .tools button{min-height:36px;font-size:12px;padding:3px 8px;border-block-width:4px}
+  #room .tools{gap:2px;width:100%;padding:0 8px}
+  #room .room-head{gap:8px}
+  #room #poster{font-size:12px;min-height:34px;margin-top:5px}
+  #room .scene-scroll{box-shadow:0 0 0 1px #f4d499,0 0 0 3px #562e1b,0 0 0 4px #ad7a45}
+  #home{padding-bottom:34px}
+  #reveal-next,#pending-back{padding-inline:10px;font-size:13px}
+  #previous{top:5px;margin:0;left:50%;translate:-50% 0;border-block:4px solid transparent}
+  #audio-credit{padding-bottom:4px}
+}
+@media(max-height:320px){
+  .stitches{height:22px}.stitches i{font-size:1.5px}
+  #brand small{display:none}
+  #room .room-head{gap:2px}
+  #reveal-next::before,#reveal-next::after{content:none}
+}
