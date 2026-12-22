@@ -6,8 +6,3 @@ const read=file=>fs.readFileSync(file,'utf8')
 process.chdir(__dirname)
 fs.writeFileSync('game.js',scripts.map(f=>'// '+f+'\n'+read(f)).join('\n;\n'))
 fs.writeFileSync('game.css',styles.map(f=>f.includes('/')?read(f).replaceAll('url(', 'url(assets/fonts/post/'):read(f)).join('\n'))
-const core=['catalog.js','config.js','audio.js','journey.js','app.js'];
-const bundle=files=>files.map(read).join('\n;\n');
-fs.writeFileSync('room-runtime.js',bundle(scripts.filter(f=>!core.includes(f))));
-const html=read('index.html').replace(/(<script id="trip-core" type="text\/plain">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+bundle(core).replace(/<\/script/gi,'<\\/script')+b);
-fs.writeFileSync('index.html',html);

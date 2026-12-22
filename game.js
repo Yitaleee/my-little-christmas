@@ -2213,7 +2213,7 @@ document.addEventListener('dragstart',guardRoomArt);
 
 function go(name) {
   $('#boot-note').textContent='';
-  if(typeof capsules!=='undefined')capsules.cancel();
+  capsules.cancel();
   generation++; busy = false; $('#reveal').classList.remove('turning'); $('#invite').classList.remove('opening');
   scene.classList.remove('spinning','dropping');
   if (dialog.open) dialog.close();
@@ -2243,7 +2243,7 @@ function artInto(node, src, label) {
   node.replaceChildren();
   if (!src) return false;
   const img = document.createElement('img'); img.src = src; img.alt = label;
-  img.onerror = () => { if(img.parentNode===node){node.replaceChildren();node.dataset.missing='true'} };
+  img.onerror = () => { node.replaceChildren(); node.dataset.missing='true'; };
   node.dataset.missing='false'; node.append(img); return true;
 }
 function present(title, src, body, button='收起', action=null, extra=null) {
@@ -2270,14 +2270,12 @@ $('#brand').onclick = e => {
   if(location.hash)history.replaceState(null,'',location.pathname + location.search);
 };
 $('#invite').onclick = () => {
-  if(page!=='home'||busy)return;busy=true;$('#invite').classList.add('opening');
+  if(busy)return;busy=true;$('#invite').classList.add('opening');soundtrack.start('quiz');
   const g=generation;
   setTimeout(() => { if(g!==generation)return; $('#invite').classList.remove('opening'); qi=0; answers=[]; go('quiz'); renderQuiz(); },
-    reduced ? 30 : Math.max(0,680-(window.pendingInvite ? performance.now()-window.pendingInvite : 0)));
-  soundtrack.start('quiz');
+    reduced ? 30 : Math.max(0,870-(window.pendingInvite ? performance.now()-window.pendingInvite : 0)));
 };
 function renderQuiz() {
-  $('#previous').disabled=false;
   journeys.draft('quiz');
   const q=cfg.questions[qi];
   $('#nickname-label').hidden=qi!==0; $('#nickname').hidden=qi!==0;
@@ -2286,14 +2284,17 @@ function renderQuiz() {
   q.slice(1).forEach((label,i) => {
     const b=document.createElement('button'); b.textContent=label.replace(/^\S+ /,'');b.dataset.order='ABCD'[i];b.setAttribute("aria-pressed",answers[qi]===i);
     b.onclick=async () => {
-      if (busy || page!=='quiz' || !b.isConnected) return;
-      busy=true;
+      if (busy) return;
+      if(!playing)soundtrack.start('quiz');
       nickname=$('#nickname').value.trim();
+      busy=true;
       const g=generation;
       answers[qi]=i;
-      for(const el of $('#options').children){el.disabled=true;el.setAttribute('aria-pressed',el===b)}
+      if(qi===cfg.questions.length-1)new Image().src=cfg.worldAssets[match(answers)].resident;
+      for(const el of $('#options').children)el.setAttribute('aria-pressed',el===b);
       $('#previous').disabled=true;
-      await wait(260);
+      await wait(230);
+      $('#previous').disabled=false;
       if(g!==generation)return;
       busy=false;
       if (qi+1<cfg.questions.length) { qi++; renderQuiz(); }
@@ -2303,7 +2304,7 @@ function renderQuiz() {
   });
   $('#previous').textContent = qi ? '← 上一题' : '← 返回邀请';
 }
-$('#previous').onclick = () => { if(page!=='quiz'||busy)return;if(qi){qi--;renderQuiz();} else go('home'); };
+$('#previous').onclick = () => { if(qi){qi--;renderQuiz();} else go('home'); };
 function match([mood, story, wish]) {
   return cfg.matches[mood][story][wish];
 }
@@ -2336,15 +2337,19 @@ async function prepare(src,label,target){
 async function showResident(){
  journeys.draft('card');
  const w=cfg.worldAssets[world];
+ if(!await prepare(w.resident,'正在准备你的居民证…'))return;
  reveal('居民身份揭晓',w.identity,nickname?'致 '+nickname:'',w.resident,'领取入住信物',showKey);
  $('#reveal').dataset.stage='card';
  // Don't let this same click reach the newly installed token handler.
  $('#reveal-art img').onclick=e=>{e.stopPropagation();showKey()};
+ new Image().src=w.key;
 }
 async function showKey(){
  journeys.draft('key');
  const w=cfg.worldAssets[world];
- reveal('入住信物',w.token || ['古铜钥匙','星象罗盘','紫晶魔杖','林间新芽瓶','圣诞姜饼人','雪国列车票'][world],'',w.key,'轻触信物，开启旅程',()=>{
+ if(!await prepare(w.key,'正在准备入住信物…'))return;
+ new Image().src=w.scene;
+ reveal('入住信物',w.token || (world?'专属信物':'古铜钥匙'),'',w.key,'轻触信物，开启旅程',()=>{
    if(busy)return;
    busy=true;$('#reveal').classList.add('turning');
    if(world<cfg.worldAssets.length)soundtrack.start('room');
@@ -2359,27 +2364,13 @@ async function showKey(){
    },reduced?30:1700);
  });
  $('#reveal').dataset.stage='key';
- const next=new Image();next.fetchPriority='low';next.src=w.scene;
  $('#reveal-art').setAttribute('aria-label',world?'开启旅程':'转动古铜钥匙');
 }
 function shuffle(a) {
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-let runtime;
-function roomRuntime(){
- return runtime ||= new Promise((resolve,reject)=>{
-   const script=document.createElement('script');script.src='room-runtime.js?v=trip1';
-   script.onload=resolve;script.onerror=()=>{script.remove();runtime=null;reject(new Error('room runtime'))};
-   document.head.append(script);
- });
-}
 async function enterRoom(record) {
- if(busy)return;
- const trip=generation;busy=true;$('#boot-note').textContent='正在点亮你的小屋…';
- try{await roomRuntime()}catch{if(trip===generation){busy=false;$('#boot-note').textContent='连接中断，请再点一次进入小屋'}return}
- if(trip!==generation)return;
- busy=false;
  // Decode the actual scene element, not just a detached preloader.
  if(!await prepare(cfg.worldAssets[world].scene,'正在点亮你的小屋…',$('.scene-base')))return;
   if(record){answers=record.answers.slice();nickname=record.name;qi=2}
@@ -2408,6 +2399,8 @@ async function enterRoom(record) {
   midnight.reset();
   $('.scene-scroll').scrollTo(0,0);
   scene.classList.toggle('read',!!record?.read);
+  capsules.preload(cfg.worldAssets[world].id);
+  window.warmPost?.();
   deck=record?record.deck.slice():shuffle(['g0','g1','n0','n1','n2']); drawn=record?record.drawn.slice():[]; awake=false;
   scene.classList.remove('awake','spinning','dropping');
   go('room'); journeys.arrive(record); $('#notice').textContent='';updateCount(); announce('可以自由探索'+cfg.worlds[world]+'。');
