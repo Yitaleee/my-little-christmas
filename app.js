@@ -191,7 +191,10 @@ function enterRoom(record) {
   scene.classList.remove('awake','spinning','dropping');
   go('room'); journeys.arrive(record); $('#notice').textContent='';updateCount(); announce('可以自由探索'+cfg.worlds[world]+'。');
 }
-function updateCount() { $('.hit.gift').setAttribute('aria-label',drawn.length===5?'回看礼物':cfg.worldAssets[world].devices.giftDevice+'，剩余'+(5-drawn.length)+'次'); }
+function updateCount() {
+  scene.classList.toggle('collected',drawn.length===5);
+  $('.hit.gift').setAttribute('aria-label',drawn.length===5?'回看礼物':cfg.worldAssets[world].devices.giftDevice+'，剩余'+(5-drawn.length)+'次');
+}
 $('#restart').onclick = reset; $('#pending-back').onclick = reset;
 
 function wait(ms) { return new Promise(resolve=>setTimeout(resolve,reduced?30:ms)); }

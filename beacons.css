@@ -1,0 +1,40 @@
+/* Paths follow the foreground objects. Each viewBox maps scene coordinates
+   to that room's existing hit target; the artwork and touch bounds stay fixed. */
+#room .scene .hit:is(.gift,.mail){animation:none;background:none;overflow:visible}
+.beacon{
+  display:none;position:absolute;inset:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;fill:none;stroke:#fff4ad;
+  stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;
+  --phase:-.55s;
+}
+.mail .beacon{--phase:-2.95s}
+body:not(.starlit,.midnight,.woodland,.rail,.bakery) .beacon.hearth,
+.starlit .beacon.stars,.midnight .beacon.midnight,
+.woodland .beacon.woodland,.rail .beacon.rail,.bakery .beacon.bakery{display:block}
+.beacon path{
+  filter:drop-shadow(0 0 1px #ff9400) drop-shadow(0 0 2px #ffad15) drop-shadow(0 0 4px #ff9b21);
+  animation:gold-edge 4.8s ease-in-out var(--phase) infinite
+}
+.beacon .rays{
+  stroke-width:3;stroke:#fff8c8;transform-box:fill-box;transform-origin:center;
+  animation-name:gold-rays
+}
+@keyframes gold-edge{
+  0%,100%{opacity:.52} 24%{opacity:1} 48%{opacity:.58} 70%{opacity:.77}
+}
+@keyframes gold-rays{
+  0%,8%,44%,100%{opacity:0;transform:scale(.94)}
+  17%,33%{opacity:1;transform:scale(1)}
+  25%{opacity:.54;transform:scale(.98)}
+}
+.scene.read .mail .beacon,.scene.collected .gift .beacon{opacity:.16}
+.scene.read .mail .rays,.scene.collected .gift .rays,
+.scene.spinning .gift .beacon,body:has(.capsule-flight,#presentation[open]) .beacon{display:none}
+@media(hover:hover){
+  #room .hit:hover .beacon{opacity:1}
+  #room .hit:hover .beacon path{animation:none;stroke:#fffdda;stroke-width:2.5}
+}
+#room .hit:active .beacon{opacity:1}
+#room .hit:active .beacon path{animation:none;stroke:white;stroke-width:3}
+body.reduced .beacon path{animation:none;opacity:.8}
+body.reduced .beacon .rays{opacity:.6}
