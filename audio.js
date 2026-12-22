@@ -2,7 +2,7 @@
 const soundtrack=(()=>{
  const media=window.invitationMusic || new Audio();
  const {bgm,start:offset}=window.MLC.assets;
- const tracks={quiz:['assets/audio/dream-culture.mp3',3,.78],room:[bgm,offset,1]};
+ const tracks={quiz:['assets/audio/quiz-light.m4a',3,.78],room:['assets/audio/room-light.m4a',offset,1]};
  const positions={};
  let ctx,fx,key,muted=false,pending=false,epoch=0,timer;
  // Stream only the current track, starting inside the user's gesture.
@@ -46,7 +46,8 @@ const soundtrack=(()=>{
      media.muted=false;media.volume=volume*.45;
      if(media.paused||media.currentTime<seek)media.currentTime=seek;
      sync();
-     timer=setTimeout(()=>failed(token),6000);
+     // A slow media request is still valid. Its play promise settles on an
+     // actual failure; navigation or an explicit mute cancels via epoch.
      // play() must happen before any await, inside the trusted click.
      const started=media.play();
      unlockEffects();

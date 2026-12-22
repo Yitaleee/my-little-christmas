@@ -20,6 +20,7 @@ document.addEventListener('contextmenu',guardRoomArt);
 document.addEventListener('dragstart',guardRoomArt);
 
 function go(name) {
+  $('#boot-note').textContent='';
   capsules.cancel();
   generation++; busy = false; $('#reveal').classList.remove('turning'); $('#invite').classList.remove('opening');
   scene.classList.remove('spinning','dropping');
@@ -97,6 +98,7 @@ function renderQuiz() {
       busy=true;
       const g=generation;
       answers[qi]=i;
+      if(qi===cfg.questions.length-1)new Image().src=cfg.worldAssets[match(answers)].resident;
       for(const el of $('#options').children)el.setAttribute('aria-pressed',el===b);
       $('#previous').disabled=true;
       await wait(230);
@@ -127,19 +129,34 @@ function reveal(label,title,body,src,button,action) {
     art.onclick=action;art.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}};
   }
 }
-function showResident(){
+// Keep the current page visible and interactive on failure; never reveal an
+// empty placeholder or let a stale decode finish a cancelled trip.
+async function prepare(src,label,target){
+ if(busy)return false;
+ const g=generation;
+ busy=true;
+ const timer=setTimeout(()=>{if(g===generation)$('#boot-note').textContent=label},350);
+ const img=target||new Image();
+ img.fetchPriority='high';img.src=src;
+ try{await img.decode();return g===generation}
+ catch{if(g===generation)$('#boot-note').textContent='图片未能载入，请再点一次重试';return false}
+ finally{clearTimeout(timer);if(g===generation)busy=false}
+}
+async function showResident(){
  journeys.draft('card');
  const w=cfg.worldAssets[world];
+ if(!await prepare(w.resident,'正在准备你的居民证…'))return;
  reveal('居民身份揭晓',w.identity,nickname?'致 '+nickname:'',w.resident,'领取入住信物',showKey);
  $('#reveal').dataset.stage='card';
  // Don't let this same click reach the newly installed token handler.
  $('#reveal-art img').onclick=e=>{e.stopPropagation();showKey()};
  new Image().src=w.key;
- new Image().src=w.scene;
 }
-function showKey(){
+async function showKey(){
  journeys.draft('key');
  const w=cfg.worldAssets[world];
+ if(!await prepare(w.key,'正在准备入住信物…'))return;
+ new Image().src=w.scene;
  reveal('入住信物',w.token || (world?'专属信物':'古铜钥匙'),'',w.key,'轻触信物，开启旅程',()=>{
    if(busy)return;
    busy=true;$('#reveal').classList.add('turning');
@@ -148,6 +165,7 @@ function showKey(){
    setTimeout(()=>{
      if(g!==generation)return;
      $('#reveal').classList.remove('turning');
+     busy=false;
      if(world<cfg.worldAssets.length)return enterRoom();
      go('pending');$('#pending-title').textContent=cfg.worlds[world];
      $('#world-preview').src=w.scene;$('#world-preview').alt=cfg.worlds[world];
@@ -160,7 +178,9 @@ function shuffle(a) {
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-function enterRoom(record) {
+async function enterRoom(record) {
+ // Decode the actual scene element, not just a detached preloader.
+ if(!await prepare(cfg.worldAssets[world].scene,'正在点亮你的小屋…',$('.scene-base')))return;
   if(record){answers=record.answers.slice();nickname=record.name;qi=2}
   const w=cfg.worldAssets[world], stars=world===1, magic=world===2;
   document.body.classList.toggle('starlit',stars);
@@ -174,7 +194,6 @@ function enterRoom(record) {
   ginger.reset();
   $('.room-head .eyebrow').textContent=nickname?nickname+' · '+w.identity:w.identity;
   $('.room-head h2').textContent=cfg.worlds[world];
-  $('.scene-base').src=w.scene;
   $('.scene-base').alt=world===4?'糖霜拱窗、烤炉、甜点柜与奶油绵羊':world===5?'雪山、蓝色卧铺和围着围巾的萨摩耶':world===3?'林间树屋、熟睡的小鹿与树洞摇柄':magic?'雪夜城堡、白色猫头鹰与魔法坩埚':stars?'星夜、观星帐篷与白狐的星河秘境':'炉火、圣诞树与橘猫的炉火小屋';
   $('.hit.cat').setAttribute('aria-label',world===4?'摸摸奶油绵羊':world===5?'轻抚萨摩耶':world===3?'轻抚小鹿':magic?'轻唤雪鸮':stars?'轻抚白狐':'橘猫');
   $('.hit.music').setAttribute('aria-label',w.devices.musicDevice);

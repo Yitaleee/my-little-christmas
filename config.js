@@ -47,8 +47,9 @@ MLC.worldAssets.forEach((w,i)=>{
  const card=catalog.cards[i], id=card.id.slice(3);
  w.id=id;
  w.identity=card.name;
- w.resident='assets/cards/'+card.file;
- w.key='assets/keys/'+catalog.keys[id].file;
+ w.resident='assets/cards/'+card.file.replace(/\.png$/,'.webp');
+ w.key='assets/keys/'+catalog.keys[id].file.replace(/\.png$/,'.webp');
+ w.scene=w.scene.replace(/\.png$/,'.webp');
  w.items=catalog.gifts.filter(g=>g.world===id);
  w.gifts=w.items.map(g=>'assets/gifts/'+g.file);
 });

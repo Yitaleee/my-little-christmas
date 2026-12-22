@@ -10,11 +10,11 @@
     const phoneShell=window===top && matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px)').matches;
     if(!phoneShell){
       const preload=document.createElement('link');
-      preload.rel='preload';preload.as='script';preload.href='game.js?v=fast1';
+      preload.rel='preload';preload.as='script';preload.href='game.js?v=stage2';
       preload.fetchPriority='high';document.head.append(preload);
     }
   </script>
-  <link rel="stylesheet" href="game.css?v=fast1">
+  <link rel="stylesheet" href="game.css?v=stage2">
   <style>
     #boot-note{position:fixed;inset:auto 0 12%;text-align:center;z-index:20;pointer-events:none;color:#ffebbc;font:15px Winter,serif;text-shadow:0 1px 3px #171008}
     @media(orientation:landscape) and (max-height:600px){
@@ -38,7 +38,7 @@
       if(window.pendingInvite)return;
       window.pendingInvite=performance.now();
       document.getElementById('invite').classList.add('opening');
-      const music=window.invitationMusic=new Audio('assets/audio/dream-culture.mp3');
+      const music=window.invitationMusic=new Audio('assets/audio/quiz-light.m4a');
       music.dataset.track='quiz';
       music.volume=.35;
       music.currentTime=3;
@@ -63,7 +63,7 @@
       <h1><i>My Little</i><br>Christmas</h1>
       <p class="slogan">这个圣诞，送你一个小世界。</p>
       <button id="invite" onclick="earlyInvite()" class="invite" aria-label="拆开你的圣诞邀请函">
-        <span class="post"><img class="closed" fetchpriority="high" src="assets/mail/envelope_closed.png" alt=""><img class="opened" src="assets/mail/envelope_open.png" alt=""><img class="insert" fetchpriority="low" src="assets/letters/letter_blank.webp" alt=""></span>
+        <span class="post"><img class="closed" fetchpriority="high" src="assets/mail/envelope_closed.png" alt=""><img class="opened" src="assets/mail/envelope_open.png" alt=""><img class="insert" fetchpriority="low" src="assets/letters/invite-slip.webp" alt=""></span>
         <span>拆开你的圣诞邀请函</span>
       </button>
       <nav id="returns" aria-label="旅程记录" hidden>
@@ -224,7 +224,7 @@
       const trim = document.querySelector('.stitches');
       for (let i=0; i<25; i++) trim.append(document.createElement('i'));
       const gameScript=document.createElement('script');
-      gameScript.src='game.js?v=fast1';
+      gameScript.src='game.js?v=stage2';
       gameScript.onerror=retryInvite;
       gameScript.onload=()=>{
         if(!window.render_game_to_text){document.getElementById('invite').onclick=earlyInvite;retryInvite();return}
