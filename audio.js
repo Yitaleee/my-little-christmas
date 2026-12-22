@@ -1,17 +1,12 @@
 // BGM uses a single native media element, independent of Web Audio effects.
 const soundtrack=(()=>{
- const media=new Audio();
+ const media=window.invitationMusic || new Audio();
  const {bgm,start:offset}=window.MLC.assets;
  const tracks={quiz:['assets/audio/dream-culture.mp3',3,.78],room:[bgm,offset,1]};
- const positions={},urls={};
+ const positions={};
  let ctx,fx,key,muted=false,pending=false,epoch=0,timer;
- media.preload='auto';
- // A blob makes seeking reliable on local servers without Range support.
- for(const [id,[url]] of Object.entries(tracks)){
-   if(location.protocol==='file:')continue;
-   fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.blob()})
-     .then(blob=>{urls[id]=URL.createObjectURL(blob)}).catch(()=>{ /* use direct URL */ });
- }
+ // Stream only the current track, starting inside the user's gesture.
+ media.preload='none';
  function unlockEffects(){
    try{
      if(!ctx){
@@ -46,10 +41,10 @@ const soundtrack=(()=>{
    const seek=Math.max(begin,positions[id]||0);
    try{
      if(media.dataset.track!==id||media.error){
-       media.dataset.track=id;media.src=urls[id]||path;
+       media.dataset.track=id;media.src=path;
      }
      media.muted=false;media.volume=volume*.45;
-     media.currentTime=seek;
+     if(media.paused||media.currentTime<seek)media.currentTime=seek;
      sync();
      timer=setTimeout(()=>failed(token),6000);
      // play() must happen before any await, inside the trusted click.

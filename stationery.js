@@ -47,12 +47,14 @@ const stage=document.createElement('div'),paper=document.createElement('div'),pr
 stage.id='postcard';prop.className='prop';prop.setAttribute('aria-hidden','true');
 stage.dataset.type='pixel';
 // Warm the local subsets before the first envelope opens, including fast replays.
-const postFonts=Promise.allSettled(['SnowPixel','SnowInk','SnowBrush','Winter']
- .map(name=>document.fonts.load('16px '+name)));
+let postFonts;
+window.warmPost=()=>{
+ if(!postFonts)postFonts=Promise.allSettled(['SnowPixel','SnowInk','SnowBrush','Winter']
+   .map(name=>document.fonts.load('16px '+name)));
+ if(world===0)for(const id of ['open','closed','santa','mia','ollie','granny'])new Image().src=asset(id);
+};
+if(page==='room')window.warmPost();
 stage.append(prop,paper);
-const preload=['open','closed','santa','mia','ollie','granny'].map(id=>{
- const img=new Image();img.src=asset(id);return img;
-});
 function fit(){
  if(!stage.isConnected||!paper.querySelector('p'))return;
  if(paper.classList.contains('santa')){

@@ -10,7 +10,6 @@ let playing = false, lastFocus = null;
 const debug = new URLSearchParams(location.search).get('debug') === '1';
 
 const journeys=createJourney();
-$('.scene-base').src=assets.scene;
 
 // Block native image menus without cancelling taps, pinch or pan gestures.
 function guardRoomArt(event) {
@@ -36,7 +35,7 @@ function go(name) {
     $('#cat-heart').hidden=true;
     $('#audio-credit').open=false;
   }
-  if(name==='home'||name==='pending')soundtrack.stop(true);
+  if((name==='home'||name==='pending')&&!window.pendingInvite)soundtrack.stop(true);
   
   window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
 }
@@ -73,12 +72,15 @@ function reset() {
   scene.classList.remove('awake','playing','spinning','dropping');
   go('home');
 }
-$('#brand').onclick = e => { e.preventDefault(); reset(); history.replaceState(null,'',location.pathname + location.search); };
+$('#brand').onclick = e => {
+  e.preventDefault(); reset();
+  if(location.hash)history.replaceState(null,'',location.pathname + location.search);
+};
 $('#invite').onclick = () => {
   if(busy)return;busy=true;$('#invite').classList.add('opening');soundtrack.start('quiz');
   const g=generation;
   setTimeout(() => { if(g!==generation)return; $('#invite').classList.remove('opening'); qi=0; answers=[]; go('quiz'); renderQuiz(); },
-    reduced ? 30 : 870);
+    reduced ? 30 : Math.max(0,870-(window.pendingInvite ? performance.now()-window.pendingInvite : 0)));
 };
 function renderQuiz() {
   journeys.draft('quiz');
@@ -133,6 +135,7 @@ function showResident(){
  // Don't let this same click reach the newly installed token handler.
  $('#reveal-art img').onclick=e=>{e.stopPropagation();showKey()};
  new Image().src=w.key;
+ new Image().src=w.scene;
 }
 function showKey(){
  journeys.draft('key');
@@ -152,7 +155,6 @@ function showKey(){
  });
  $('#reveal').dataset.stage='key';
  $('#reveal-art').setAttribute('aria-label',world?'开启旅程':'转动古铜钥匙');
- new Image().src=w.scene;
 }
 function shuffle(a) {
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -187,6 +189,7 @@ function enterRoom(record) {
   $('.scene-scroll').scrollTo(0,0);
   scene.classList.toggle('read',!!record?.read);
   capsules.preload(cfg.worldAssets[world].id);
+  window.warmPost?.();
   deck=record?record.deck.slice():shuffle(['g0','g1','n0','n1','n2']); drawn=record?record.drawn.slice():[]; awake=false;
   scene.classList.remove('awake','spinning','dropping');
   go('room'); journeys.arrive(record); $('#notice').textContent='';updateCount(); announce('可以自由探索'+cfg.worlds[world]+'。');

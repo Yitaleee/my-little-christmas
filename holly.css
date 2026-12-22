@@ -6,7 +6,7 @@
 }
 #home::before,#home::after,#home h1::before,#home h1::after{
  content:"";position:absolute;pointer-events:none;
- background-image:url(assets/holly.png);background-repeat:no-repeat;
+ background-image:url(assets/holly.webp);background-repeat:no-repeat;
 }
 #home::before,#home::after{
  width:var(--bank);aspect-ratio:768/510;bottom:calc(var(--snowline) - var(--bank)*.063);

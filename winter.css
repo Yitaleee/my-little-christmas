@@ -16,7 +16,7 @@ button:hover,#previous:hover,.room-actions button:hover,.tools button:hover{colo
 .opening .insert{animation:pull .68s .16s var(--ease) both}
 @keyframes pull{from{transform:translateY(24%) scale(.46);opacity:0}60%{opacity:1}to{transform:translateY(-45%) scale(1.35);opacity:0}}
 #quiz{padding:0 0 10px;gap:0;min-height:calc(100svh - 70px)}
-.quiz-paper{display:flex;flex-direction:column;justify-content:center;background:transparent url(assets/letters/letter_blank.png) center/contain no-repeat;border:0;box-shadow:none;width:min(100%,max(360px,58svh),560px);aspect-ratio:3/4;padding:15% 16% 18%;container-type:inline-size}
+.quiz-paper{display:flex;flex-direction:column;justify-content:center;background:transparent url(assets/letters/letter_blank.webp) center/contain no-repeat;border:0;box-shadow:none;width:min(100%,max(360px,58svh),560px);aspect-ratio:3/4;padding:15% 16% 18%;container-type:inline-size}
 #quiz{width:min(100%,max(360px,58svh),560px)}
 #progress{color:#92452f;font:11px Pixel,monospace}
 #question{font-size:clamp(17px,7cqw,26px);text-wrap:balance;margin-top:14px}

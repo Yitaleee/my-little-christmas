@@ -6,27 +6,48 @@
   <meta name="theme-color" content="#102d26">
   <link rel="icon" href="data:,">
   <title>My Little Christmas · 2026</title>
-  <link rel="stylesheet" href="style.css?v=roomtouch1"><link rel="stylesheet" href="winter.css?v=7">
-  <link rel="stylesheet" href="stationery.css?v=3q">
-  <link rel="stylesheet" href="santa.css?v=dear2">
-  <link rel="stylesheet" href="invitation.css">
-  <link rel="stylesheet" href="controls.css?v=return">
-  <link rel="stylesheet" href="landscape.css?v=qa2">
-  <link rel="stylesheet" href="heirloom.css?v=1">
-  <link rel="stylesheet" href="stars.css?v=post21">
-  <link rel="stylesheet" href="capsules.css?v=2">
-  <link rel="stylesheet" href="ginger.css?v=warm9">
-  <link rel="stylesheet" href="train.css?v=2">
-  <link rel="stylesheet" href="forest.css?v=life1">
-  <link rel="stylesheet" href="midnight.css?v=spell2">
-  <link rel="stylesheet" href="assets/fonts/post/post.css?v=ink2">
-  <link rel="stylesheet" href="journey.css?v=brass1">
-  <link rel="stylesheet" href="gilt.css?v=2">
-  <link rel="stylesheet" href="rooms.css?v=note4">
-  <link rel="stylesheet" href="holly.css">
-  <link rel="stylesheet" href="beacons.css?v=gold1">
+  <script>
+    const phoneShell=window===top && matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px)').matches;
+    if(!phoneShell){
+      const preload=document.createElement('link');
+      preload.rel='preload';preload.as='script';preload.href='game.js?v=fast1';
+      preload.fetchPriority='high';document.head.append(preload);
+    }
+  </script>
+  <link rel="stylesheet" href="game.css?v=fast1">
+  <style>
+    #boot-note{position:fixed;inset:auto 0 12%;text-align:center;z-index:20;pointer-events:none;color:#ffebbc;font:15px Winter,serif;text-shadow:0 1px 3px #171008}
+    @media(orientation:landscape) and (max-height:600px){
+      #boot-note{inset:9% 0 auto;font-size:13px}
+    }
+  </style>
+  <script>
+    // Capture even a tap before the main bundle arrives. Keep audio user-activated.
+    let bootError=false;
+    function bootMessage(text){document.getElementById('boot-note').textContent=text}
+    function retryInvite(){
+      bootError=true;
+      const button=document.getElementById('invite');
+      button.classList.remove('opening');
+      button.lastElementChild.textContent='重新载入邀请函';
+      bootMessage('');window.pendingInvite=null;
+      window.invitationMusic?.pause();
+    }
+    function earlyInvite(){
+      if(bootError){(location.protocol==='about:'?parent:window).location.reload();return}
+      if(window.pendingInvite)return;
+      window.pendingInvite=performance.now();
+      document.getElementById('invite').classList.add('opening');
+      const music=window.invitationMusic=new Audio('assets/audio/dream-culture.mp3');
+      music.dataset.track='quiz';
+      music.volume=.35;
+      music.currentTime=3;
+      music.play().catch(()=>{});
+      setTimeout(()=>{if(window.pendingInvite&&!bootError)bootMessage('正在准备你的圣诞旅程…')},800);
+    }
+  </script>
 </head>
-<body>
+<body data-page="home">
   <div class="binding" aria-hidden="true"><div class="stitches"></div></div>
   <header class="mast">
     <a href="#home" id="brand">My Little Christmas <small>· 2026</small></a>
@@ -34,14 +55,15 @@
       <button id="sound" aria-pressed="false">声音关</button>
     </div>
   </header>
+  <div id="boot-note" role="status"></div>
   <main>
     <section id="home" class="page landing">
       <div class="home-snow" aria-hidden="true"></div>
       <p class="eyebrow">✦　冬日限定　·　2026　✦</p>
       <h1><i>My Little</i><br>Christmas</h1>
       <p class="slogan">这个圣诞，送你一个小世界。</p>
-      <button id="invite" class="invite" aria-label="拆开你的圣诞邀请函">
-        <span class="post"><img class="closed" src="assets/mail/envelope_closed.png" alt=""><img class="opened" src="assets/mail/envelope_open.png" alt=""><img class="insert" src="assets/letters/letter_blank.png" alt=""></span>
+      <button id="invite" onclick="earlyInvite()" class="invite" aria-label="拆开你的圣诞邀请函">
+        <span class="post"><img class="closed" fetchpriority="high" src="assets/mail/envelope_closed.png" alt=""><img class="opened" src="assets/mail/envelope_open.png" alt=""><img class="insert" fetchpriority="low" src="assets/letters/letter_blank.webp" alt=""></span>
         <span>拆开你的圣诞邀请函</span>
       </button>
       <nav id="returns" aria-label="旅程记录" hidden>
@@ -73,7 +95,7 @@
       </div>
       <div class="scene-scroll" aria-label="小屋场景">
         <div class="scene">
-          <img class="scene-base" draggable="false" src="assets/scenes/hearth-quiet.png" alt="炉火、圣诞树与橘猫的炉火小屋">
+          <img class="scene-base" draggable="false" alt="炉火、圣诞树与橘猫的炉火小屋">
           <canvas id="detail" width="1672" height="941" aria-hidden="true"></canvas>
           <svg class="ambient" viewBox="0 0 1672 941" aria-hidden="true">
             <defs>
@@ -171,7 +193,7 @@
   <div id="status" class="sr" role="status" aria-live="polite"></div>
   <script>
     // Keep one live landscape viewport for touch input, canvas and native dialogs.
-    if (window === top && matchMedia('(pointer:coarse) and (max-width:600px), (pointer:coarse) and (max-height:600px)').matches) {
+    if (phoneShell) {
       const game = document.createElement('iframe');
       game.id = 'landscape-game';
       game.title = document.title;
@@ -190,19 +212,29 @@
         });
         syncRoom();
       });
-      game.src = url.href;
+      // Reuse the parsed document for normal mobile visits. Keep real URLs for
+      // deep links and file previews which depend on location.hash/protocol.
+      if(location.protocol==='file:' || url.searchParams.has('debug') || !('srcdoc' in game))
+        game.src=url.href;
+      else game.srcdoc='<!doctype html>'+document.documentElement.outerHTML;
       document.body.replaceChildren(game);
       for (const key of ['render_game_to_text','advanceTime'])
         window[key] = (...args) => game.contentWindow[key]?.(...args);
     } else {
       const trim = document.querySelector('.stitches');
       for (let i=0; i<25; i++) trim.append(document.createElement('i'));
-      for (const src of ['catalog.js','config.js?v=journey1','audio.js?v=draw2','stars.js?v=snowair','midnight.js?v=spell2','capsules.js?v=2','forest.js?v=life2','train.js?v=light5','ginger.js?v=warm9','journey.js?v=2','app.js?v=gold1','stationery.js?v=dear2','detail.js?v=noel']) {
-        const script = document.createElement('script');
-        script.async = false;
-        script.src = src;
-        document.body.append(script);
-      }
+      const gameScript=document.createElement('script');
+      gameScript.src='game.js?v=fast1';
+      gameScript.onerror=retryInvite;
+      gameScript.onload=()=>{
+        if(!window.render_game_to_text){document.getElementById('invite').onclick=earlyInvite;retryInvite();return}
+        if(window.pendingInvite){
+          bootMessage('');
+          document.getElementById('invite').click();
+          window.pendingInvite=null;
+        }
+      };
+      document.body.append(gameScript);
     }
   </script>
 </body>
